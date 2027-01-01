@@ -11,6 +11,9 @@ class CalculatorTest {
 
     private Calculator calculator;
 
+    private static final Logger logger = Logger.getLogger(CalculatorTest.class.getName());
+
+
     private final int a = 1;
     private final int b = 2;
 
@@ -19,6 +22,23 @@ class CalculatorTest {
     void setUp() {
         calculator = new Calculator();
     }
+
+    @Test
+    void divideWithLogging() {
+        logger.info(" divide " + a + " with " + b);
+
+        if (b==0) {
+            logger.severe("divided by zero");
+            throw new IllegalArgumentException("divided by zero");
+        }
+
+        int result = calculator.divide(a, b);
+        assertEquals(0, result);
+
+        logger.info("Logger: Result from calculator: " + result);
+
+    }
+
 
     @Test
     void addShouldReturn3() {
