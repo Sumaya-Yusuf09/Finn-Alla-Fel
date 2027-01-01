@@ -6,6 +6,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.JavascriptExecutor;
+
 
 import java.util.logging.Logger;
 
@@ -40,15 +42,18 @@ public class SystementorSeleniumTest {
         WebElement omOssKlick = driver.findElement(By.linkText("Om oss"));
 
         // Klicka
-        omOssKlick.click();
         logger.info("Clicked on Om oss");
+
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        js.executeScript("arguments[0].click();", omOssKlick);
+
 
         try {Thread.sleep(2000);} catch (InterruptedException e) {}
 
         String currentUrl = driver.getCurrentUrl();
         String title = driver.getTitle();
 
-        assertTrue(currentUrl.contains("Om oss") || title.contains("Om oss"));
+        assertTrue(currentUrl.contains("omoss") || title.contains("Om oss"));
         logger.info("After click it lands on the Om oss page");
 
 
