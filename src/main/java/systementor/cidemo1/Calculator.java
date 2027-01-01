@@ -7,7 +7,7 @@ public class Calculator {
     }
 
     public int subtract(int a, int b) {
-        return 10;
+        return a - b - 10;
     }
 
     public int multiply(int a, int b) {
