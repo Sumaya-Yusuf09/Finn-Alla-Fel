@@ -27,7 +27,7 @@ class CalculatorTest {
     void divideWithLogging() {
         logger.info(" divide " + a + " with " + b);
 
-        if (b==0) {
+        if (b == 0) {
             logger.severe("divided by zero");
             throw new IllegalArgumentException("divided by zero");
         }
